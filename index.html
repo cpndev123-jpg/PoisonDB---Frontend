@@ -60,10 +60,37 @@
 
   </div>
 
+
   <script>
     const API_BASE_URL = "https://poisondb-backend.onrender.com";
 
     const message = document.getElementById("authMessage");
+
+    // Read API responses safely
+    async function readResponse(response) {
+      const responseText = await response.text();
+
+      console.log("HTTP Status:", response.status);
+      console.log("API Response:", responseText);
+
+      let data = {};
+
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        data = { message: responseText };
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          `HTTP ${response.status}: ${
+            data.message || data.error || responseText || "Unknown error"
+          }`
+        );
+      }
+
+      return data;
+    }
 
     // REGISTER
     document.getElementById("registerForm").addEventListener("submit", async (event) => {
@@ -84,17 +111,16 @@
           body: JSON.stringify({ username, email, password })
         });
 
-        const data = await response.json();
+        const data = await readResponse(response);
 
-        if (!response.ok) {
-          throw new Error(data.message || data.error || "Registration failed.");
-        }
+        message.textContent =
+          data.message || "Account created successfully!";
 
-        message.textContent = data.message || "Account created successfully!";
         document.getElementById("registerForm").reset();
 
       } catch (error) {
-        message.textContent = "Error: " + error.message;
+        console.error("Registration error:", error);
+        message.textContent = "Registration error: " + error.message;
       }
     });
 
@@ -116,27 +142,10 @@
           body: JSON.stringify({ email, password })
         });
 
-
-        const responseText = await response.text();
-
-        let data = {};
-
-        try {
-          data = JSON.parse(responseText);
-        } catch {
-          data = { message: responseText };
-        }
-
-        if (!response.ok) {
-          throw new Error(
-            `HTTP ${response.status}: ${
-              data.message || data.error || JSON.stringify(data)
-            }`
-          );
-        }
-
+        const data = await readResponse(response);
 
         sessionStorage.setItem("poisonToken", data.token);
+
         sessionStorage.setItem("poisonDeveloper", JSON.stringify({
           developerId: data.developerId,
           username: data.username,
@@ -146,10 +155,12 @@
         message.textContent = "Welcome back, " + data.username + "!";
 
       } catch (error) {
-        message.textContent = "Error: " + error.message;
+        console.error("Login error:", error);
+        message.textContent = "Login error: " + error.message;
       }
     });
   </script>
+
 
 </body>
 </html>
