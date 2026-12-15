@@ -7,6 +7,8 @@ body {
   background-attachment: fixed;
 }
 
+/* Navigation bar */
+
 .nav {
   display: flex;
   justify-content: space-between;
@@ -40,7 +42,41 @@ body {
   color: white;
 }
 
-.testcontent {
+
+
+
+/* Buttons */
+
+.cleanbutton {
+  all: unset;
+  display: inline-block;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: white;
+  background: #04AA6D;
+  padding: 12px 32px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.cleanbutton:hover {
+  background: #038a58;
+}
+
+.cleanbutton:active {
+  background: #027046;
+}
+
+
+
+
+/* Message Boxes */
+
+.simpleboxmsg {
   margin: 20px auto;
   padding: 20px;
   max-width: 800px;
