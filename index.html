@@ -116,11 +116,25 @@
           body: JSON.stringify({ email, password })
         });
 
-        const data = await response.json();
+
+        const responseText = await response.text();
+
+        let data = {};
+
+        try {
+          data = JSON.parse(responseText);
+        } catch {
+          data = { message: responseText };
+        }
 
         if (!response.ok) {
-          throw new Error(data.message || data.error || "Login failed.");
+          throw new Error(
+            `HTTP ${response.status}: ${
+              data.message || data.error || JSON.stringify(data)
+            }`
+          );
         }
+
 
         sessionStorage.setItem("poisonToken", data.token);
         sessionStorage.setItem("poisonDeveloper", JSON.stringify({
