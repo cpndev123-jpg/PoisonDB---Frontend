@@ -96,6 +96,8 @@
     document.getElementById("registerForm").addEventListener("submit", async (event) => {
       event.preventDefault();
 
+      console.log("SignUP Button Clicked...")
+
       message.textContent = "Creating account...";
 
       const username = document.getElementById("registerUsername").value;
